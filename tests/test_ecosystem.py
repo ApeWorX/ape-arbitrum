@@ -121,3 +121,22 @@ def test_is_mainnet(arbitrum):
 
 def test_default_base_multiplier(arbitrum):
     assert arbitrum.mainnet.config.base_fee_multiplier == DEFAULT_LIVE_NETWORK_BASE_FEE_MULTIPLIER
+
+
+def test_decode_receipt_genesis_block(arbitrum):
+    receipt = arbitrum.decode_receipt(
+        {
+            "block_number": 0,
+            "gas": 21000,
+            "gasPrice": 1,
+            "gasUsed": 21000,
+            "gasUsedForL1": 0,
+            "logs": [],
+            "status": 1,
+            "transactionHash": "0x" + "11" * 32,
+            "type": 0,
+            "nonce": 0,
+            "value": 0,
+        }
+    )
+    assert receipt.block_number == 0
